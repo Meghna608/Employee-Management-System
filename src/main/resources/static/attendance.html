@@ -1,0 +1,490 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance Management</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f6fa;
+            color: #24344d;
+        }
+
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            background: #172b4d;
+            color: white;
+            position: fixed;
+            padding: 30px 20px;
+        }
+
+        .sidebar h2 {
+            font-size: 20px;
+            margin-bottom: 35px;
+        }
+
+        .sidebar a {
+            display: block;
+            color: #dce5f2;
+            text-decoration: none;
+            padding: 14px;
+            margin-bottom: 8px;
+            border-radius: 6px;
+        }
+
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: #2d4b75;
+            color: white;
+        }
+
+        .main {
+            margin-left: 240px;
+            padding: 35px;
+        }
+
+        h1 {
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #718096;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-top: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #d5dce5;
+            border-radius: 6px;
+            outline: none;
+        }
+
+        input:focus, select:focus {
+            border-color: #2864b4;
+        }
+
+        button {
+            background: #245da8;
+            color: white;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background: #17477f;
+        }
+
+        .filter {
+            display: flex;
+            gap: 12px;
+            align-items: end;
+            margin-top: 20px;
+            max-width: 600px;
+        }
+
+        .filter button {
+            margin-top: 0;
+            white-space: nowrap;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th, td {
+            padding: 14px;
+            text-align: left;
+            border-bottom: 1px solid #e7ebf0;
+        }
+
+        th {
+            background: #f0f3f8;
+            color: #344761;
+        }
+
+        .message {
+            margin-top: 15px;
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        @media(max-width: 800px) {
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 20px;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .filter {
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <h2>EMPLOYEE SYSTEM</h2>
+
+        <a href="/dashboard.html">Dashboard</a>
+        <a href="/index.html">Employees</a>
+        <a href="/index.html">Add Employee</a>
+        <a href="/attendance.html" class="active">Attendance</a>
+        <p><a href="/about.html">ⓘ About</a></p>
+    </div>
+
+    <div class="main">
+
+        <h1>Attendance Management</h1>
+        <p class="subtitle">Mark and manage employee attendance records.</p>
+
+        <div class="card">
+
+            <h2>Mark Attendance</h2>
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Select Employee</label>
+                    <select id="employeeId">
+                        <option value="">Loading employees...</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Date</label>
+                    <input type="date" id="attendanceDate">
+                </div>
+
+                <div>
+                    <label>Status</label>
+                    <select id="status">
+                        <option value="Present">Present</option>
+                        <option value="Absent">Absent</option>
+                        <option value="Leave">Leave</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <button onclick="markAttendance()">Save Attendance</button>
+
+            <p class="message" id="message"></p>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Attendance Records</h2>
+
+            <div class="filter">
+
+                <div style="flex:1">
+                    <label>Filter by Date</label>
+                    <input type="date" id="filterDate">
+                </div>
+
+                <button onclick="filterAttendance()">Search</button>
+                <button onclick="loadAttendance()">Show All</button>
+
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Attendance ID</th>
+                        <th>Employee ID</th>
+                        <th>Employee Name</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody id="attendanceRows">
+                    <tr>
+                        <td colspan="5">Loading records...</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        const API = "/api/attendance";
+        const EMPLOYEE_API = "/api/employees";
+
+        function escapeHTML(value) {
+            return String(value ?? "").replace(/[&<>"']/g, function(char) {
+                return {
+                    "&": "&amp;",
+                    "<": "&lt;",
+                    ">": "&gt;",
+                    '"': "&quot;",
+                    "'": "&#39;"
+                }[char];
+            });
+        }
+
+        // Load employee names into dropdown
+        async function loadEmployees() {
+
+            const dropdown = document.getElementById("employeeId");
+
+            try {
+
+                const response = await fetch(EMPLOYEE_API);
+
+                if (!response.ok) {
+                    throw new Error("Could not load employees.");
+                }
+
+                const employees = await response.json();
+
+                dropdown.innerHTML =
+                    '<option value="">Select Employee</option>';
+
+                employees.forEach(employee => {
+
+                    const option = document.createElement("option");
+
+                    option.value = employee.id;
+                    option.textContent =
+                        employee.name + " (ID: " + employee.id + ")";
+
+                    dropdown.appendChild(option);
+
+                });
+
+                if (employees.length === 0) {
+                    dropdown.innerHTML =
+                        '<option value="">No employees found</option>';
+                }
+
+            } catch (error) {
+
+                dropdown.innerHTML =
+                    '<option value="">Failed to load employees</option>';
+
+                document.getElementById("message").textContent =
+                    error.message;
+
+            }
+        }
+
+        // Save attendance
+        async function markAttendance() {
+
+            const employeeId =
+                Number(document.getElementById("employeeId").value);
+
+            const date =
+                document.getElementById("attendanceDate").value;
+
+            const status =
+                document.getElementById("status").value;
+
+            const message =
+                document.getElementById("message");
+
+            if (!employeeId || !date) {
+                message.textContent =
+                    "Please select an employee and date.";
+                return;
+            }
+
+            message.textContent = "Saving attendance...";
+
+            try {
+
+                const response = await fetch(API, {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        employee: {
+                            id: employeeId
+                        },
+                        date: date,
+                        status: status
+                    })
+                });
+
+                const responseText = await response.text();
+
+                if (!response.ok) {
+                    throw new Error(
+                        responseText || "Server error: " + response.status
+                    );
+                }
+
+                message.textContent =
+                    "Attendance saved successfully!";
+
+                document.getElementById("employeeId").value = "";
+
+                await loadAttendance();
+
+            } catch (error) {
+
+                message.textContent = "Error: " + error.message;
+
+            }
+        }
+
+        // Load all attendance records
+        async function loadAttendance() {
+
+            try {
+
+                const response = await fetch(API);
+
+                if (!response.ok) {
+                    throw new Error("Could not load attendance.");
+                }
+
+                const records = await response.json();
+
+                displayAttendance(records);
+
+            } catch (error) {
+
+                document.getElementById("attendanceRows").innerHTML =
+                    `<tr><td colspan="5">${escapeHTML(error.message)}</td></tr>`;
+
+            }
+        }
+
+        // Display attendance records
+        function displayAttendance(records) {
+
+            const rows =
+                document.getElementById("attendanceRows");
+
+            if (!records.length) {
+
+                rows.innerHTML =
+                    '<tr><td colspan="5">No attendance records found.</td></tr>';
+
+                return;
+            }
+
+            rows.innerHTML = records.map(record => `
+
+                <tr>
+                    <td>${escapeHTML(record.id)}</td>
+                    <td>${escapeHTML(record.employee?.id)}</td>
+                    <td>${escapeHTML(record.employee?.name)}</td>
+                    <td>${escapeHTML(record.date)}</td>
+                    <td>${escapeHTML(record.status)}</td>
+                </tr>
+
+            `).join("");
+
+        }
+
+        // Filter attendance by date
+        async function filterAttendance() {
+
+            const date =
+                document.getElementById("filterDate").value;
+
+            if (!date) {
+                alert("Please select a date.");
+                return;
+            }
+
+            try {
+
+                const response =
+                    await fetch(`${API}/date/${date}`);
+
+                if (!response.ok) {
+                    throw new Error("Could not filter attendance.");
+                }
+
+                const records = await response.json();
+
+                displayAttendance(records);
+
+            } catch (error) {
+
+                alert(error.message);
+
+            }
+        }
+
+        // Set today's date using local date
+        function getTodayDate() {
+
+            const today = new Date();
+
+            const year = today.getFullYear();
+            const month = String(today.getMonth() + 1).padStart(2, "0");
+            const day = String(today.getDate()).padStart(2, "0");
+
+            return `${year}-${month}-${day}`;
+        }
+
+        document.getElementById("attendanceDate").value =
+            getTodayDate();
+
+        // Load employees and attendance when page opens
+        loadEmployees();
+        loadAttendance();
+
+    </script>
+
+</body>
+</html>

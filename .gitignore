@@ -1,0 +1,8 @@
+target/
+.DS_Store
+.idea/
+*.iml
+.classpath
+.project
+.settings/
+src/main/resources/application.properties

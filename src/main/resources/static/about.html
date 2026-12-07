@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About - Employee Management System</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    display: flex;
+    min-height: 100vh;
+    background: #f4f6f9;
+    color: #263445;
+}
+
+aside {
+    width: 235px;
+    background: #172b4d;
+    padding: 30px 20px;
+    color: white;
+    min-height: 100vh;
+}
+
+aside h2 {
+    font-size: 21px;
+    line-height: 1.5;
+    margin: 20px 0 40px;
+}
+
+aside p {
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 7px;
+    transition: 0.3s;
+}
+
+aside p:hover,
+aside .active {
+    background: #29466d;
+}
+
+aside a {
+    color: #dce5f2;
+    text-decoration: none;
+}
+
+main {
+    flex: 1;
+    min-width: 0;
+    padding: 30px;
+}
+
+header {
+    background: white;
+    padding: 20px 25px;
+    border-radius: 9px;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+header span {
+    color: #344b68;
+    font-weight: 600;
+}
+
+h1 {
+    color: #172b4d;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #7c8998;
+    margin-bottom: 25px;
+}
+
+.about-card {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    animation: fadeIn 0.6s ease;
+}
+
+.about-card h2 {
+    color: #243b5a;
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.about-card p {
+    color: #68788b;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 20px;
+}
+
+.feature {
+    background: #f4f7fb;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid #3478c8;
+    transition: 0.3s;
+}
+
+.feature:hover {
+    transform: translateY(-5px);
+}
+
+.feature h3 {
+    color: #243b5a;
+    font-size: 15px;
+    margin-bottom: 10px;
+}
+
+.feature p {
+    font-size: 13px;
+}
+
+.tech-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.tech {
+    background: #edf2f8;
+    color: #315b88;
+    padding: 10px 17px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+footer {
+    text-align: center;
+    color: #8995a5;
+    font-size: 13px;
+    margin-top: 25px;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 900px) {
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 800px) {
+    body {
+        flex-direction: column;
+    }
+
+    aside {
+        width: 100%;
+        min-height: auto;
+        padding: 15px;
+    }
+
+    aside h2 {
+        margin: 10px 0;
+    }
+
+    main {
+        padding: 18px;
+    }
+}
+
+@media(max-width: 500px) {
+    .features {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        flex-wrap: wrap;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<aside>
+    <h2>EMPLOYEE<br>MANAGEMENT<br>SYSTEM</h2>
+
+    <p><a href="/dashboard.html">▦ Dashboard</a></p>
+    <p><a href="/index.html">▣ Employees</a></p>
+    <p><a href="/index.html">＋ Add Employee</a></p>
+    <p><a href="/attendance.html">Attendance</a></p>
+    <p class="active"><a href="/about.html">ⓘ About</a></p>
+</aside>
+
+<main>
+
+<header>
+    <span>Admin Panel / About</span>
+    <span>Welcome, Admin 👤</span>
+</header>
+
+<h1>About Our Project</h1>
+
+<p class="subtitle">
+    Learn more about the Employee Management System.
+</p>
+
+<div class="about-card">
+    <h2>Employee Management System</h2>
+
+    <p>
+        The Employee Management System is a web-based application
+        designed to simplify and organize employee-related activities
+        within an organization. It provides a centralized platform
+        for managing employee information, monitoring attendance
+        and viewing important employee statistics.
+    </p>
+</div>
+
+<div class="about-card">
+    <h2>Project Objectives</h2>
+
+    <p>
+        The main objective of this project is to reduce manual work,
+        maintain accurate employee records and improve the efficiency
+        of employee management through a simple and user-friendly
+        application.
+    </p>
+</div>
+
+<div class="about-card">
+    <h2>Key Features</h2>
+
+    <div class="features">
+
+        <div class="feature">
+            <h3>👥 Employee Management</h3>
+            <p>Add, view, update and delete employee information.</p>
+        </div>
+
+        <div class="feature">
+            <h3>📊 Admin Dashboard</h3>
+            <p>View employee statistics and important information.</p>
+        </div>
+
+        <div class="feature">
+            <h3>📅 Attendance Management</h3>
+            <p>Record and monitor employee attendance.</p>
+        </div>
+
+        <div class="feature">
+            <h3>🔍 Employee Search</h3>
+            <p>Search employee records easily.</p>
+        </div>
+
+        <div class="feature">
+            <h3>🗂️ Employee Records</h3>
+            <p>Maintain organized employee information.</p>
+        </div>
+
+        <div class="feature">
+            <h3>📈 Statistics</h3>
+            <p>View salary, department and attendance statistics.</p>
+        </div>
+
+    </div>
+</div>
+
+<div class="about-card">
+    <h2>Technologies Used</h2>
+
+    <div class="tech-list">
+        <span class="tech">Java</span>
+        <span class="tech">Spring Boot</span>
+        <span class="tech">Hibernate</span>
+        <span class="tech">Spring Data JPA</span>
+        <span class="tech">MySQL</span>
+        <span class="tech">HTML</span>
+        <span class="tech">CSS</span>
+        <span class="tech">JavaScript</span>
+    </div>
+</div>
+
+<footer>
+    Employee Management System | About
+</footer>
+
+</main>
+
+</body>
+</html>
